@@ -148,7 +148,9 @@ Untuk pemakaian tanpa batas:
 2. Kirim kode tersebut ke [Teslatech Media Data](https://cv.teslatech.my.id).
 3. Tempel **kode aktivasi** yang diterima, lalu klik **Aktifkan**.
 
-Kode aktivasi hanya berlaku untuk satu instalasi dan satu domain. Pastikan `APP_URL` di `.env` sudah benar sebelum meminta kode; mengganti domain atau database baru memerlukan kode baru.
+Kode aktivasi hanya berlaku untuk satu instalasi, satu domain, dan satu **nama dinas**. Sebelum meminta kode, isi nama dinas yang benar di menu **Pengaturan** dan pastikan `APP_URL` di `.env` sudah benar.
+
+Mengganti nama dinas, mengganti domain, atau memakai database baru memerlukan kode baru. Perbedaan huruf besar/kecil, spasi, dan tanda baca pada nama dinas diabaikan. Alamat, nama pemerintah daerah, logo, dan pengaturan lain bebas diubah.
 
 ## Keamanan presensi
 

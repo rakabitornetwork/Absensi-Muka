@@ -9,6 +9,7 @@
         <div>
             <p class="font-bold text-emerald-800">Versi penuh aktif</p>
             <p class="text-sm text-emerald-800">Data pegawai dapat ditambahkan tanpa batas. Pegawai terdaftar: {{ $employeeCount }}.</p>
+            <p class="text-sm text-emerald-800">Lisensi untuk: <strong>{{ $agencyName }}</strong></p>
         </div>
     </div>
 @else
@@ -19,6 +20,20 @@
             <p class="text-sm text-amber-900">Maksimal {{ $limit }} data pegawai. Terpakai: {{ $employeeCount }}.</p>
         </div>
     </div>
+
+    @if ($outdated)
+        <p role="alert" class="max-w-2xl rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
+            Lisensi tersimpan tidak cocok lagi karena nama dinas atau domain berubah. Kembalikan seperti semula, atau minta kode aktivasi baru.
+        </p>
+    @endif
+
+    @if (! $hasAgencyName)
+        <div class="card max-w-2xl space-y-3">
+            <p class="text-sm">Lisensi terikat pada nama dinas. Isi dulu <strong>Nama dinas</strong> yang benar sebelum meminta kode aktivasi.</p>
+            <a href="{{ route('admin.settings.edit') }}" class="btn-primary">Buka Pengaturan</a>
+        </div>
+    @else
+    <p class="max-w-2xl text-sm text-slate-600">Lisensi akan dibuat untuk <strong>{{ $agencyName }}</strong>. Pastikan namanya sudah benar; menggantinya nanti memerlukan kode baru.</p>
 
     <section class="card max-w-2xl space-y-3" x-data="{ copied: false }">
         <h2 class="flex items-center gap-3 font-bold">
@@ -50,5 +65,6 @@
             <i data-lucide="shield-check" aria-hidden="true" class="size-4"></i> Aktifkan
         </button>
     </form>
+    @endif
 @endif
 @endsection

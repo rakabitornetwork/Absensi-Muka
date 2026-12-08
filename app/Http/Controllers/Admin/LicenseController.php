@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\ActivateLicenseRequest;
 use App\Models\Employee;
+use App\Models\Setting;
 use App\Services\License;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Validation\ValidationException;
@@ -16,6 +17,9 @@ class LicenseController extends Controller
     {
         return view('admin.license.show', [
             'activated' => $license->isActivated(),
+            'outdated' => $license->isOutdated(),
+            'hasAgencyName' => $license->hasAgencyName(),
+            'agencyName' => Setting::values()['agency_name'],
             'requestCode' => $license->requestCode(),
             'employeeCount' => Employee::query()->count(),
             'limit' => License::TRIAL_EMPLOYEE_LIMIT,

@@ -12,6 +12,9 @@
         <h2 class="font-bold">Kop Dinas</h2>
         <x-field name="government_name" label="Nama pemerintah daerah" :value="$settings['government_name']" required />
         <x-field name="agency_name" label="Nama dinas" :value="$settings['agency_name']" required />
+        @if ($licensed)
+            <p class="text-xs text-amber-700">Lisensi aktif terikat pada nama ini. Mengganti namanya akan menonaktifkan lisensi.</p>
+        @endif
         <x-field name="agency_address" label="Alamat" :value="$settings['agency_address']" required />
         <x-field name="logo" label="Logo Pemda / Dinas (PNG/JPG, maks 2 MB)" type="file" accept="image/png,image/jpeg,image/webp" />
         @if ($settings['agency_logo'])

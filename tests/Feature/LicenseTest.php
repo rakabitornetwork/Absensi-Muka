@@ -26,6 +26,12 @@ class LicenseTest extends TestCase
         $this->app->bind(License::class, fn () => new License($publicKey));
 
         $this->actingAs(User::factory()->create());
+        $this->nameAgency('DINAS PENDIDIKAN');
+    }
+
+    private function nameAgency(string $name): void
+    {
+        Setting::query()->updateOrCreate(['key' => 'agency_name'], ['value' => $name]);
     }
 
     private function codeFor(string $requestCode, ?string $secretKey = null): string
@@ -90,5 +96,39 @@ class LicenseTest extends TestCase
         Setting::query()->where('key', 'license_code')->update(['value' => 'aktif']);
         config(['app.url' => 'https://absen.dinas-a.go.id']);
         $this->assertFalse(app(License::class)->isActivated());
+    }
+
+    public function test_the_license_follows_the_agency_name_but_ignores_cosmetic_edits(): void
+    {
+        app(License::class)->activate($this->codeFor(app(License::class)->requestCode()));
+
+        $this->nameAgency('  Dinas   Pendidikan. ');
+        Setting::query()->updateOrCreate(['key' => 'agency_address'], ['value' => 'Jl. Baru']);
+        $this->assertTrue(app(License::class)->isActivated());
+
+        $this->nameAgency('DINAS KESEHATAN');
+        $this->assertFalse(app(License::class)->isActivated());
+        $this->get(route('admin.license.show'))->assertSee('tidak cocok lagi');
+
+        $this->nameAgency('DINAS PENDIDIKAN');
+        $this->assertTrue(app(License::class)->isActivated());
+    }
+
+    public function test_activation_waits_for_a_real_agency_name(): void
+    {
+        $this->nameAgency(Setting::DEFAULTS['agency_name']);
+        $code = $this->codeFor(app(License::class)->requestCode());
+
+        $this->get(route('admin.license.show'))->assertSee('Isi dulu')->assertDontSee('activation_code');
+        $this->post(route('admin.license.store'), ['activation_code' => $code])->assertSessionHasErrors('activation_code');
+    }
+
+    public function test_settings_warn_that_a_licensed_name_should_not_change(): void
+    {
+        $this->get(route('admin.settings.edit'))->assertDontSee('akan menonaktifkan lisensi');
+
+        app(License::class)->activate($this->codeFor(app(License::class)->requestCode()));
+
+        $this->get(route('admin.settings.edit'))->assertSee('akan menonaktifkan lisensi');
     }
 }

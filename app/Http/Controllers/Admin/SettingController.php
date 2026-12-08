@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\SettingRequest;
 use App\Models\Device;
 use App\Models\Setting;
+use App\Services\License;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -13,10 +14,11 @@ use Illuminate\View\View;
 
 class SettingController extends Controller
 {
-    public function edit(Request $request): View
+    public function edit(Request $request, License $license): View
     {
         return view('admin.settings.edit', [
             'settings' => Setting::values(),
+            'licensed' => $license->isActivated(),
             'devices' => Device::query()->oldest('id')->get(),
             'currentDevice' => Device::fromRequest($request),
             'currentIp' => $request->ip(),
