@@ -1,0 +1,37 @@
+@extends('layouts.admin')
+
+@section('title', 'Lisensi Aplikasi')
+
+@section('content')
+@if ($activated)
+    <div class="card max-w-2xl border-emerald-200 !bg-emerald-50">
+        <p class="font-bold text-emerald-800">Versi penuh aktif</p>
+        <p class="text-sm text-emerald-800">Data pegawai dapat ditambahkan tanpa batas. Pegawai terdaftar: {{ $employeeCount }}.</p>
+    </div>
+@else
+    <div class="card max-w-2xl border-amber-200 !bg-amber-50">
+        <p class="font-bold text-amber-900">Versi percobaan</p>
+        <p class="text-sm text-amber-900">Maksimal {{ $limit }} data pegawai. Terpakai: {{ $employeeCount }}.</p>
+    </div>
+
+    <section class="card max-w-2xl space-y-3" x-data="{ copied: false }">
+        <h2 class="font-bold">1. Kirim kode permintaan ini</h2>
+        <div class="flex flex-wrap items-center gap-2">
+            <code x-ref="code" class="rounded-lg bg-slate-100 px-4 py-2 text-lg font-bold tracking-wider select-all">{{ $requestCode }}</code>
+            <button type="button" class="btn-secondary" @click="navigator.clipboard.writeText($refs.code.textContent.trim()).then(() => copied = true)" x-text="copied ? 'Tersalin' : 'Salin'">Salin</button>
+        </div>
+        <p class="text-sm text-slate-600">Untuk membeli versi tanpa batas, kirim kode tersebut ke
+            <a href="https://cv.teslatech.my.id" target="_blank" rel="noopener" class="font-semibold text-blue-800 underline">Teslatech Media Data</a>.</p>
+    </section>
+
+    <form method="POST" action="{{ route('admin.license.store') }}" class="card max-w-2xl space-y-3">
+        @csrf
+        <h2 class="font-bold">2. Masukkan kode aktivasi</h2>
+        <div>
+            <label for="activation_code" class="label">Kode aktivasi</label>
+            <textarea id="activation_code" name="activation_code" rows="3" class="input font-mono" required autocomplete="off" spellcheck="false">{{ old('activation_code') }}</textarea>
+        </div>
+        <button class="btn-primary">Aktifkan</button>
+    </form>
+@endif
+@endsection

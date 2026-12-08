@@ -10,6 +10,7 @@
         ['admin.schedules.index', 'admin.schedules.*', 'clock', 'Jadwal Kerja'],
         ['admin.holidays.index', 'admin.holidays.*', 'calendar-off', 'Hari Libur'],
         ['admin.settings.edit', 'admin.settings.*', 'settings', 'Pengaturan'],
+        ['admin.license.show', 'admin.license.*', 'key-round', 'Lisensi'],
     ];
 @endphp
 

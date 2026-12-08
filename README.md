@@ -6,7 +6,7 @@ Dibangun dengan Laravel 13, SQLite, dan Blade. Tailwind, Alpine, face-api, dan L
 
 ## Kebutuhan server
 
-- PHP 8.4.1 atau lebih baru, dengan ekstensi `pdo_sqlite`, `mbstring`, `openssl`, `fileinfo`, `curl`, `dom`, `xml` (dan `gd` untuk menjalankan test)
+- PHP 8.4.1 atau lebih baru, dengan ekstensi `pdo_sqlite`, `mbstring`, `openssl`, `fileinfo`, `curl`, `dom`, `xml`, `sodium` (dan `gd` untuk menjalankan test)
 - Composer 2
 - Apache (dengan `mod_rewrite`) atau Nginx
 - Domain dengan **HTTPS**. Browser HP hanya mengizinkan kamera dan GPS lewat HTTPS.
@@ -137,6 +137,18 @@ Login admin ada di `/login`. Tidak ada pendaftaran akun publik.
 2. **Bidang / UPTD**, **Jadwal Kerja**, dan **Hari Libur**: sesuaikan.
 3. **Pegawai Honorer**: tambah pegawai, lalu rekam wajahnya.
 4. Pegawai membuka halaman utama (`/`) untuk presensi.
+
+## Lisensi pemakaian
+
+Tanpa aktivasi, aplikasi berjalan sebagai **versi percobaan dengan maksimal 3 data pegawai** (aktif maupun nonaktif).
+
+Untuk pemakaian tanpa batas:
+
+1. Buka menu **Lisensi** dan salin **kode permintaan**.
+2. Kirim kode tersebut ke [Teslatech Media Data](https://cv.teslatech.my.id).
+3. Tempel **kode aktivasi** yang diterima, lalu klik **Aktifkan**.
+
+Kode aktivasi hanya berlaku untuk satu instalasi dan satu domain. Pastikan `APP_URL` di `.env` sudah benar sebelum meminta kode; mengganti domain atau database baru memerlukan kode baru.
 
 ## Keamanan presensi
 

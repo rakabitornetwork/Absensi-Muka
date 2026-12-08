@@ -46,7 +46,7 @@ check_requirements() {
         || fail "Butuh PHP 8.4.1 atau lebih baru."
 
     local extension
-    for extension in pdo_sqlite mbstring openssl fileinfo curl dom xml; do
+    for extension in pdo_sqlite mbstring openssl fileinfo curl dom xml sodium; do
         "$PHP" -r "exit(extension_loaded('$extension') ? 0 : 1);" || fail "Ekstensi PHP '$extension' belum terpasang."
     done
 

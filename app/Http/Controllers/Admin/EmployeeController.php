@@ -7,6 +7,7 @@ use App\Http\Requests\Admin\EmployeeRequest;
 use App\Models\Division;
 use App\Models\Employee;
 use App\Models\WorkSchedule;
+use App\Services\License;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -15,7 +16,7 @@ use Illuminate\View\View;
 
 class EmployeeController extends Controller
 {
-    public function index(Request $request): View
+    public function index(Request $request, License $license): View
     {
         $search = $request->string('q')->trim()->toString();
 
@@ -33,16 +34,24 @@ class EmployeeController extends Controller
         return view('admin.employees.index', [
             'employees' => $employees,
             'divisions' => Division::query()->orderBy('name')->get(),
+            'activated' => $license->isActivated(),
+            'canAddEmployee' => $license->canAddEmployee(),
+            'employeeCount' => Employee::query()->count(),
+            'limit' => License::TRIAL_EMPLOYEE_LIMIT,
         ]);
     }
 
-    public function create(): View
+    public function create(License $license): View|RedirectResponse
     {
-        return $this->form(new Employee);
+        return $license->canAddEmployee() ? $this->form(new Employee) : $this->trialLimitReached();
     }
 
-    public function store(EmployeeRequest $request): RedirectResponse
+    public function store(EmployeeRequest $request, License $license): RedirectResponse
     {
+        if (! $license->canAddEmployee()) {
+            return $this->trialLimitReached();
+        }
+
         $data = $request->safe()->except('photo');
         $data['photo_path'] = $request->file('photo')?->store('employees', 'local');
 
@@ -88,6 +97,13 @@ class EmployeeController extends Controller
         $employee->delete();
 
         return back()->with('success', 'Pegawai beserta riwayat presensinya dihapus.');
+    }
+
+    private function trialLimitReached(): RedirectResponse
+    {
+        return redirect()->route('admin.license.show')->withErrors([
+            'activation_code' => 'Versi percobaan hanya untuk '.License::TRIAL_EMPLOYEE_LIMIT.' pegawai. Aktifkan lisensi untuk menambah lagi.',
+        ]);
     }
 
     private function form(Employee $employee): View

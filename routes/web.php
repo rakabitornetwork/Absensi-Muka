@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\DivisionController;
 use App\Http\Controllers\Admin\EmployeeController;
 use App\Http\Controllers\Admin\FaceEnrollmentController;
 use App\Http\Controllers\Admin\HolidayController;
+use App\Http\Controllers\Admin\LicenseController;
 use App\Http\Controllers\Admin\PrivateFileController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\SettingController;
@@ -52,6 +53,9 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::get('/reports/export', [ReportController::class, 'export'])->name('reports.export');
 
     Route::resource('devices', DeviceController::class)->only(['store', 'destroy']);
+
+    Route::get('/license', [LicenseController::class, 'show'])->name('license.show');
+    Route::post('/license', [LicenseController::class, 'store'])->middleware('throttle:10,1')->name('license.store');
 
     Route::get('/settings', [SettingController::class, 'edit'])->name('settings.edit');
     Route::put('/settings', [SettingController::class, 'update'])->name('settings.update');

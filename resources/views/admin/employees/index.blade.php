@@ -3,10 +3,21 @@
 @section('title', 'Pegawai Honorer / Non-ASN')
 
 @section('actions')
-    <a href="{{ route('admin.employees.create') }}" class="btn-primary">Tambah Pegawai</a>
+    @if ($canAddEmployee)
+        <a href="{{ route('admin.employees.create') }}" class="btn-primary">Tambah Pegawai</a>
+    @else
+        <a href="{{ route('admin.license.show') }}" class="btn-primary">Beli Versi Tanpa Batas</a>
+    @endif
 @endsection
 
 @section('content')
+@unless ($activated)
+    <p class="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+        Versi percobaan: <strong>{{ $employeeCount }} dari {{ $limit }}</strong> data pegawai terpakai.
+        <a href="{{ route('admin.license.show') }}" class="font-semibold underline">Aktivasi lisensi</a>
+    </p>
+@endunless
+
 <form method="GET" class="card grid gap-3 sm:grid-cols-[1fr_16rem_auto] sm:items-end">
     <x-field name="q" label="Cari nama / NIK / No. Registrasi" :value="request('q')" />
     <div>
