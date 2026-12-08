@@ -8,8 +8,8 @@
     <div @class(['card relative w-full max-w-sm !p-6', 'mt-12 !pt-16' => $instansi['agency_logo']])>
         @if ($instansi['agency_logo'])
             <img src="{{ asset('storage/'.$instansi['agency_logo']) }}" alt="Logo" class="absolute -top-12 left-1/2 h-24 w-auto max-w-[60%] -translate-x-1/2 object-contain"
-                {{-- Stacked shadows trace the transparent shape: a 2px light-grey outline, then a soft lift. --}}
-                style="filter: drop-shadow(2px 0 0 #cbd5e1) drop-shadow(-2px 0 0 #cbd5e1) drop-shadow(0 2px 0 #cbd5e1) drop-shadow(0 -2px 0 #cbd5e1) drop-shadow(0 6px 8px rgb(15 23 42 / 0.25));">
+                {{-- Stacked shadows trace the transparent shape: a 2px white outline, then a soft lift. --}}
+                style="filter: drop-shadow(2px 0 0 #ffffff) drop-shadow(-2px 0 0 #ffffff) drop-shadow(0 2px 0 #ffffff) drop-shadow(0 -2px 0 #ffffff) drop-shadow(0 6px 8px rgb(15 23 42 / 0.35));">
         @endif
         <div class="mb-5 text-center">
             <h1 class="text-lg font-bold">Admin Kepegawaian</h1>
