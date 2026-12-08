@@ -37,7 +37,10 @@ class AdminPanelTest extends TestCase
         Setting::query()->create(['key' => 'agency_name', 'value' => 'DINAS PENDIDIKAN']);
 
         foreach (['/', route('login')] as $page) {
-            $this->get($page)->assertSeeText('DINAS PENDIDIKAN.')->assertSeeText('Teslatech Media Data');
+            $this->get($page)
+                ->assertSeeText('DINAS PENDIDIKAN.')
+                ->assertSeeText('Teslatech Media Data')
+                ->assertSee('href="https://cv.teslatech.my.id"', false);
         }
 
         $this->actingAs(User::factory()->create())
