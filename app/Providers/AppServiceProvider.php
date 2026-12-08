@@ -26,7 +26,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         View::composer(
-            ['layouts.*', 'auth.*', 'kiosk', 'admin.reports.print', 'admin.reports.excel'],
+            ['layouts.*', 'auth.*', 'components.copyright', 'kiosk', 'admin.reports.print', 'admin.reports.excel'],
             fn ($view) => $view->with('instansi', Setting::values()),
         );
 

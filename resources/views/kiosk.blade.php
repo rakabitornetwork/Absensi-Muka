@@ -72,6 +72,7 @@
     <footer class="border-t border-slate-100 px-4 py-3 text-center text-xs text-slate-500">
         <p>{{ $instansi['agency_address'] }}</p>
         <a href="{{ route('login') }}" class="text-blue-800 hover:underline">Login Admin</a>
+        <x-copyright class="mt-2" />
     </footer>
 </div>
 @endsection

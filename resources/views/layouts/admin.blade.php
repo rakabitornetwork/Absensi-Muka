@@ -58,7 +58,8 @@
         </nav>
     </aside>
 
-    <main class="min-w-0 flex-1 space-y-4 p-4 lg:p-8">
+    <main class="flex min-h-[calc(100dvh-4rem)] min-w-0 flex-1 flex-col p-4 lg:min-h-screen lg:p-8">
+        <div class="flex-1 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
             <h1 class="text-xl font-bold text-slate-900 sm:text-2xl">@yield('title')</h1>
             <div class="flex flex-wrap gap-2">@yield('actions')</div>
@@ -78,6 +79,11 @@
         @endif
 
         @yield('content')
+        </div>
+
+        <footer class="mt-8 border-t border-slate-200 pt-4">
+            <x-copyright class="text-slate-500" />
+        </footer>
     </main>
 </div>
 @endsection

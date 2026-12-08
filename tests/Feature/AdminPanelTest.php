@@ -32,6 +32,19 @@ class AdminPanelTest extends TestCase
         $this->assertAuthenticated();
     }
 
+    public function test_copyright_footer_appears_on_public_and_admin_pages(): void
+    {
+        Setting::query()->create(['key' => 'agency_name', 'value' => 'DINAS PENDIDIKAN']);
+
+        foreach (['/', route('login')] as $page) {
+            $this->get($page)->assertSeeText('DINAS PENDIDIKAN.')->assertSeeText('Teslatech Media Data');
+        }
+
+        $this->actingAs(User::factory()->create())
+            ->get(route('admin.dashboard'))
+            ->assertSeeText('Teslatech Media Data');
+    }
+
     public function test_guests_are_redirected_and_registration_does_not_exist(): void
     {
         $this->get(route('admin.dashboard'))->assertRedirect(route('login'));

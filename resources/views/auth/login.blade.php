@@ -3,7 +3,7 @@
 @section('title', 'Masuk Admin')
 
 @section('body')
-<div class="flex min-h-screen items-center justify-center bg-blue-950 p-4">
+<div class="flex min-h-screen flex-col items-center justify-center gap-6 bg-blue-950 p-4">
     <div class="card w-full max-w-sm !p-6">
         <div class="mb-5 text-center">
             @if ($instansi['agency_logo'])
@@ -29,5 +29,7 @@
 
         <a href="{{ route('kiosk') }}" class="mt-4 block text-center text-sm text-blue-800 hover:underline">Kembali ke halaman presensi</a>
     </div>
+
+    <x-copyright class="text-blue-200" />
 </div>
 @endsection
