@@ -9,11 +9,32 @@
     <p class="rounded-lg bg-amber-100 px-4 py-2 text-sm font-semibold text-amber-900">Hari ini libur: {{ $holiday }}</p>
 @endif
 
+@php
+    // Colour and icon (small badge and watermark) per card, in card order. Hues follow the status badges.
+    $cardStyles = [
+        ['from-indigo-900 via-blue-700 to-sky-500 shadow-blue-700/40', 'users'],
+        ['from-emerald-950 via-emerald-700 to-teal-500 shadow-emerald-700/40', 'user-check'],
+        ['from-orange-900 via-orange-600 to-amber-500 shadow-orange-600/40', 'alarm-clock'],
+        ['from-violet-950 via-violet-700 to-fuchsia-500 shadow-violet-700/40', 'briefcase'],
+        ['from-rose-950 via-rose-700 to-red-500 shadow-rose-700/40', 'user-x'],
+    ];
+@endphp
+
 <div class="grid grid-cols-2 gap-3 lg:grid-cols-5">
     @foreach ($stats as $label => $value)
-        <div class="card">
-            <p class="text-xs font-medium text-slate-500">{{ $label }}</p>
-            <p class="font-display text-3xl font-extrabold text-blue-900">{{ $value }}</p>
+        @php([$color, $icon] = $cardStyles[$loop->index])
+        <div class="card relative min-h-28 overflow-hidden border-0 bg-linear-to-br text-white text-shadow-sm shadow-lg ring-1 ring-white/20 ring-inset {{ $color }} {{ $loop->last ? 'col-span-2 lg:col-span-1' : '' }}">
+            <span aria-hidden="true" class="pointer-events-none absolute -top-14 -right-8 size-32 rounded-full bg-white/20 blur-2xl"></span>
+            <i data-lucide="{{ $icon }}" aria-hidden="true" class="pointer-events-none absolute right-1 bottom-1 size-16 -rotate-15 opacity-25"></i>
+            <div class="relative flex items-start gap-2.5">
+                <span aria-hidden="true" class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-white/20">
+                    <i data-lucide="{{ $icon }}" class="size-5"></i>
+                </span>
+                <div class="min-w-0">
+                    <p class="text-xs font-semibold">{{ $label }}</p>
+                    <p class="font-display text-3xl font-extrabold">{{ $value }}</p>
+                </div>
+            </div>
         </div>
     @endforeach
 </div>
