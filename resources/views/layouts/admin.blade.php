@@ -14,16 +14,31 @@
 @endphp
 
 @section('body')
-<div x-data="{ open: false }" class="lg:flex">
-    <header class="flex items-center justify-between bg-blue-950 px-4 py-3 text-white lg:hidden">
+<div x-data="{ open: false }" class="lg:flex"
+    x-effect="document.body.classList.toggle('overflow-hidden', open)"
+    @keydown.escape.window="open = false"
+    @resize.window="if (window.innerWidth >= 1024) open = false">
+    <header class="sticky top-0 z-20 flex items-center gap-3 bg-blue-950 px-4 py-3 text-white lg:hidden">
+        <button type="button" @click="open = true" :aria-expanded="open" aria-controls="admin-menu" aria-label="Buka menu" class="-ml-1 rounded-lg p-2 hover:bg-white/10">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="size-6"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
         <span class="font-display font-bold">Admin Kepegawaian</span>
-        <button type="button" @click="open = !open" class="rounded-md border border-white/30 px-3 py-1 text-sm">Menu</button>
     </header>
 
-    <aside class="shrink-0 bg-blue-950 text-blue-100 lg:sticky lg:top-0 lg:block lg:h-screen lg:w-64 lg:overflow-y-auto" :class="open ? 'block' : 'hidden lg:block'">
-        <div class="hidden border-b border-white/10 p-5 lg:block">
-            <p class="font-display text-sm font-bold text-white">{{ $instansi['agency_name'] }}</p>
-            <p class="text-xs text-blue-300">Presensi Tenaga Non-ASN</p>
+    {{-- Dims the page behind the phone drawer; tapping it closes the menu. --}}
+    <div x-cloak x-show="open" x-transition.opacity.duration.300ms @click="open = false" class="fixed inset-0 z-30 bg-slate-950/60 lg:hidden"></div>
+
+    {{-- Off-canvas drawer on phones (laid over the page, so content never moves), fixed sidebar on desktop. --}}
+    <aside id="admin-menu" :data-open="open"
+        class="fixed inset-y-0 left-0 z-40 w-64 max-w-[85vw] shrink-0 overflow-y-auto bg-blue-950 text-blue-100 shadow-2xl transition-[translate,visibility] duration-300 ease-out motion-reduce:transition-none max-lg:invisible max-lg:-translate-x-full max-lg:data-[open=true]:visible max-lg:data-[open=true]:translate-x-0 lg:sticky lg:top-0 lg:h-screen lg:shadow-none">
+        <div class="flex items-start justify-between gap-3 border-b border-white/10 p-5">
+            <div>
+                <p class="font-display text-sm font-bold text-white">{{ $instansi['agency_name'] }}</p>
+                <p class="text-xs text-blue-300">Presensi Tenaga Non-ASN</p>
+            </div>
+            <button type="button" @click="open = false" aria-label="Tutup menu" class="-m-1 rounded-lg p-1 hover:bg-white/10 lg:hidden">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="size-6"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
         </div>
         <nav class="space-y-1 p-3">
             @foreach ($menu as [$route, $pattern, $icon, $label])
