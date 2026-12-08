@@ -12,7 +12,25 @@ Dibangun dengan Laravel 13, SQLite, dan Blade. Tailwind, Alpine, face-api, dan L
 - Domain dengan **HTTPS**. Browser HP hanya mengizinkan kamera dan GPS lewat HTTPS.
 - Di `php.ini`: `upload_max_filesize` minimal `4M` dan `post_max_size` minimal `8M`
 
-## Instalasi
+## Deploy otomatis dengan `deploy.sh`
+
+Cara tercepat di VPS. Jalankan sebagai user yang menjalankan PHP (bukan root):
+
+```bash
+# instalasi pertama (akan meminta kata sandi admin baru)
+APP_URL=https://domain-anda.go.id ./deploy.sh
+
+# pembaruan berikutnya
+./deploy.sh
+```
+
+Jika user tersebut `www-data`: `sudo -u www-data ./deploy.sh`.
+
+Skrip memeriksa kebutuhan server, mengambil kode terbaru (jika ada remote Git), memasang dependensi, mengunduh model wajah, mencadangkan database ke `database/backups/`, menjalankan migrasi, dan menyusun cache. Konfigurasi web server dan sertifikat HTTPS tetap dilakukan manual (lihat [Web server](#web-server)).
+
+Jika skrip gagal di tengah pembaruan, aplikasi tetap dalam mode pemeliharaan sampai skrip berhasil dijalankan ulang atau `php artisan up` dijalankan.
+
+## Instalasi manual
 
 Salin atau clone kode ke server, lalu jalankan dari folder proyek:
 
