@@ -37,10 +37,9 @@
 
         <div class="relative aspect-[3/4] overflow-hidden rounded-2xl bg-slate-900">
             <video x-ref="video" playsinline muted class="size-full object-cover" :class="facing === 'user' && '-scale-x-100'"></video>
-            <div class="pointer-events-none absolute inset-x-[16%] inset-y-[13%] rounded-[50%] border-4 transition"
-                :class="faceFound ? 'border-emerald-400' : 'border-dashed border-white/70'"></div>
+            <x-face-guide found="faceFound" />
             <p class="absolute inset-x-0 bottom-0 bg-black/60 px-3 py-2 text-center text-sm text-white" x-text="cameraStatus"></p>
-            <p x-cloak x-show="instruction" x-text="instruction" role="alert" class="absolute inset-x-3 top-12 rounded-xl bg-amber-400 px-3 py-3 text-center text-lg font-extrabold text-slate-900"></p>
+            <p x-cloak x-show="instruction" x-text="instruction" role="alert" class="absolute inset-x-3 bottom-12 rounded-xl bg-amber-400 px-3 py-3 text-center text-lg font-extrabold text-slate-900"></p>
             <button type="button" @click="switchCamera()" class="absolute top-2 right-2 rounded-full bg-black/60 px-3 py-1.5 text-xs font-semibold text-white">Ganti Kamera</button>
         </div>
 

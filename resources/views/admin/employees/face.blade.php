@@ -16,7 +16,7 @@
         <h2 class="font-bold">Opsi 1 — Kamera (3 sampel)</h2>
         <div class="relative aspect-[3/4] overflow-hidden rounded-lg bg-slate-900">
             <video x-ref="video" playsinline muted class="size-full object-cover" :class="facing === 'user' && '-scale-x-100'"></video>
-            <div class="pointer-events-none absolute inset-x-[18%] inset-y-[14%] rounded-[50%] border-4 border-dashed border-white/70"></div>
+            <x-face-guide />
         </div>
         <div class="flex flex-wrap gap-2">
             <button type="button" class="btn-secondary" @click="openCamera()" :disabled="busy">Buka Kamera</button>
