@@ -4,6 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Rekapitulasi Presensi {{ $month->translatedFormat('F Y') }}</title>
+    @if ($instansi['agency_logo'])
+        <link rel="icon" href="{{ asset('storage/'.$instansi['agency_logo']) }}">
+    @endif
     <style>
         @page { size: A4 landscape; margin: 12mm; }
         * { box-sizing: border-box; }

@@ -32,8 +32,11 @@
     {{-- Off-canvas drawer on phones (laid over the page, so content never moves), fixed sidebar on desktop. --}}
     <aside id="admin-menu" :data-open="open"
         class="fixed inset-y-0 left-0 z-40 w-64 max-w-[85vw] shrink-0 overflow-y-auto bg-blue-950 text-blue-100 shadow-2xl transition-[translate,visibility] duration-300 ease-out motion-reduce:transition-none max-lg:invisible max-lg:-translate-x-full max-lg:data-[open=true]:visible max-lg:data-[open=true]:translate-x-0 lg:sticky lg:top-0 lg:h-screen lg:shadow-none">
-        <div class="flex items-start justify-between gap-3 border-b border-white/10 p-5">
-            <div>
+        <div class="flex items-center gap-3 border-b border-white/10 p-5">
+            @if ($instansi['agency_logo'])
+                <img src="{{ asset('storage/'.$instansi['agency_logo']) }}" alt="Logo" class="size-11 shrink-0 rounded-lg bg-white object-contain p-1">
+            @endif
+            <div class="min-w-0 flex-1">
                 <p class="font-display text-sm font-bold text-white">{{ $instansi['agency_name'] }}</p>
                 <p class="text-xs text-blue-300">Presensi Tenaga Non-ASN</p>
             </div>

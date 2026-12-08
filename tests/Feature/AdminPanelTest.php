@@ -48,6 +48,18 @@ class AdminPanelTest extends TestCase
             ->assertSeeText('Teslatech Media Data');
     }
 
+    public function test_uploaded_logo_is_used_as_favicon_and_in_the_sidebar(): void
+    {
+        $this->actingAs(User::factory()->create());
+        $this->get(route('admin.dashboard'))->assertDontSee('rel="icon"', false)->assertDontSee('alt="Logo"', false);
+
+        Setting::query()->create(['key' => 'agency_logo', 'value' => 'logos/pemda.png']);
+
+        $this->get(route('admin.dashboard'))
+            ->assertSee('<link rel="icon" href="'.asset('storage/logos/pemda.png').'">', false)
+            ->assertSee('alt="Logo"', false);
+    }
+
     public function test_guests_are_redirected_and_registration_does_not_exist(): void
     {
         $this->get(route('admin.dashboard'))->assertRedirect(route('login'));
