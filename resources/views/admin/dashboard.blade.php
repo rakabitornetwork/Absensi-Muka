@@ -12,11 +12,11 @@
 @php
     // Colour and icon (small badge and watermark) per card, in card order. Hues follow the status badges.
     $cardStyles = [
-        ['from-indigo-900 via-blue-700 to-sky-500 shadow-blue-700/40', 'users'],
-        ['from-emerald-950 via-emerald-700 to-teal-500 shadow-emerald-700/40', 'user-check'],
-        ['from-orange-900 via-orange-600 to-amber-500 shadow-orange-600/40', 'alarm-clock'],
-        ['from-violet-950 via-violet-700 to-fuchsia-500 shadow-violet-700/40', 'briefcase'],
-        ['from-rose-950 via-rose-700 to-red-500 shadow-rose-700/40', 'user-x'],
+        ['from-blue-700 via-blue-600 to-sky-500 shadow-blue-600/25', 'users'],
+        ['from-emerald-700 via-emerald-600 to-teal-500 shadow-emerald-600/25', 'user-check'],
+        ['from-orange-600 via-orange-500 to-amber-500 shadow-orange-500/25', 'alarm-clock'],
+        ['from-violet-700 via-violet-600 to-fuchsia-500 shadow-violet-600/25', 'briefcase'],
+        ['from-rose-700 via-rose-600 to-red-500 shadow-rose-600/25', 'user-x'],
     ];
 @endphp
 
